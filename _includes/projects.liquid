@@ -14,6 +14,7 @@
         <h2 class="card-title"><a href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}" {% if project.redirect contains '://' %}target="_blank" rel="noopener"{% endif %}>{{ project.title }}</a></h2>
         <p class="card-text">{{ project.description }}</p>
         {% if project.highlight %}<p class="project-highlight">{{ project.highlight }}</p>{% endif %}
+        {% if project.contribution %}<p class="project-contribution"><strong>My contribution:</strong> {{ project.contribution }}</p>{% endif %}
         {% if project.tags %}<p class="project-tags">{{ project.tags | join: " · " }}</p>{% endif %}
         <div class="row ml-1 mr-1 p-0">
           {% if project.github %}

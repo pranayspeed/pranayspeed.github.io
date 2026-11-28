@@ -14,4 +14,4 @@ related_publications: false
 
 As a Research Scientist Intern at Meta Reality Labs, I developed a self-supervised stereo pipeline that uses polarization physics and learned features to improve geometric consistency in texture-poor and reflective regions.
 
-The work jointly predicts depth and surface normals through a multi-objective learning framework. This page intentionally summarizes only the public, résumé-level description of the project.
+The work jointly predicts depth and surface normals through a multi-objective learning framework. This page summarizes the public description of the project in my resume.

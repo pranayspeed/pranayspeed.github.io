@@ -10,6 +10,7 @@ year: 2026
 venue: WACV
 featured: true
 highlight: +4.3 average coverage points over Chamfer Distance in the reported experiments.
+contribution: Designed the loss to decouple recall and precision and recover under-represented geometry.
 tags: [3D vision, Point-cloud learning, Robot manipulation]
 github: 
 website: https://droneslab.github.io/qal/

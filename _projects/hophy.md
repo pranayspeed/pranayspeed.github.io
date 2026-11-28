@@ -9,7 +9,8 @@ category: research
 year: 2026
 venue: arXiv 2609.20694 · Under submission
 featured: true
-highlight: 68–1,280× faster path queries; validated over 1.5 km of autonomous Jackal navigation.
+highlight: 68–1,280× faster path queries than pixel-level A*; validated over 1.5 km of autonomous Jackal navigation.
+contribution: Developed the hierarchical representation and localized hyperedge cost updates for replanning.
 tags: [Field robotics, Hypergraphs, Path planning]
 redirect: https://droneslab.github.io/HOPHY/
 github:

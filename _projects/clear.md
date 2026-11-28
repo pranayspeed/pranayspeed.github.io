@@ -10,6 +10,7 @@ year: 2026
 venue: IEEE RA-L
 featured: true
 highlight: 10× faster planning with 6.7% cost overhead in the reported evaluation.
+contribution: Developed the terrain abstraction combining semantic landcover, elevation, and region connectivity.
 tags: [Terrain abstraction, Traversability, Large-scale planning]
 redirect: https://droneslab.github.io/CLEAR/
 github:
