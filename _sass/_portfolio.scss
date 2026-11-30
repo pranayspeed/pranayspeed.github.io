@@ -215,16 +215,14 @@ a.research-card-link { display: block; color: var(--ink); text-decoration: none;
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1.86;
+  aspect-ratio: 1000 / 562;
   object-fit: contain;
-  transition: transform 180ms ease;
 }
-.research-image img[src$="/clear.webp"] { object-fit: cover; }
+.research-motion:not([hidden]) { display: block; margin: -0.65rem 0 0.75rem auto; padding: 0.2rem 0; color: var(--muted); font: inherit; font-size: 0.875rem; background: transparent; border: 0; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
 .research-meta { margin: 1.05rem 0 0.34rem; font-size: 0.76rem; letter-spacing: 0.105em; }
 .research-card h3 { margin: 0; font: 400 clamp(2.2rem, 3vw, 2.7rem)/1.08 var(--serif); letter-spacing: -0.035em; }
 .research-summary { max-width: 38ch; margin: 0.5rem 0 0; color: var(--muted); font-size: 1rem; line-height: 1.55; }
 .research-card-link:hover h3, .current-study h3 a:hover { color: var(--moss); text-decoration: underline; text-underline-offset: 0.12em; text-decoration-thickness: 1px; }
-.research-card-link:hover .research-image img { transform: scale(1.025); }
 .current-study { display: grid; grid-template-columns: minmax(8rem, 0.65fr) 3fr; gap: 1.5rem; margin-top: 2.5rem; padding-top: 1.7rem; border-top: 1px solid var(--rule); }
 .study-label { margin-top: 0.4rem; }
 .current-study h3 { margin: 0; font: 400 clamp(1.6rem, 2.5vw, 2rem)/1.15 var(--serif); }
@@ -301,7 +299,6 @@ a.research-card-link { display: block; color: var(--ink); text-decoration: none;
   .field-location::before { content: none; }
   .home-section-head { margin-bottom: 1.4rem; }
   .research-grid { grid-template-columns: 1fr; gap: 2rem; }
-  .research-image img { aspect-ratio: 2; }
   .research-summary { max-width: 55ch; }
   .current-study { grid-template-columns: 1fr; gap: 0.6rem; margin-top: 2rem; }
   .bio-section { grid-template-columns: 1fr; gap: 1.5rem; }
@@ -316,5 +313,5 @@ a.research-card-link { display: block; color: var(--ink); text-decoration: none;
   .home-section-head h2 { font-size: 2.25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html.transition *, html.transition *::before, html.transition *::after, .research-image img { transition: none !important; }
+  html.transition *, html.transition *::before, html.transition *::after { transition: none !important; }
 }
