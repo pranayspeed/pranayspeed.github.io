@@ -2,15 +2,14 @@
 layout: page
 permalink: /publications/
 title: Publications
-description: Publications by categories in reversed chronological order
+description: Papers on field robotics, 3D reconstruction, and computer vision.
 nav: true
 nav_order: 2
 ---
 
-<!-- Bibsearch Feature -->
-{% include bib_search.liquid %}
-
-<div class="publications">
-{% bibliography %}
+<div class="publication-index">
+  {% include bib_search.liquid %}
+  <div id="paper-list" class="paper-list">
+    {% bibliography %}
+  </div>
 </div>
-

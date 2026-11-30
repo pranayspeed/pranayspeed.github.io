@@ -1,3 +1,6 @@
+{% assign index_routes = '/,/projects/,/publications/,/news/' | split: ',' %}
+{% assign portfolio_index = false %}
+{% if index_routes contains page.url %}{% assign portfolio_index = true %}{% endif %}
 <!doctype html>
 <html lang="{{ site.lang }}">
   <!-- Head -->
@@ -16,12 +19,13 @@
   </head>
 
   <!-- Body -->
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+  <body class="portfolio-site">
+    <a class="skip-navigation" href="#main-content">Skip to content</a>
     <!-- Header -->
     {% include header.liquid %}
 
     <!-- Content -->
-    <div class="container mt-5" role="main">
+    <main id="main-content"{% unless page.url == '/' %} class="shell inside-page"{% endunless %}>
       {% if page.toc and page.toc.sidebar %}
         {% if page.toc.sidebar == 'right' %}
           <div class="row">
@@ -45,12 +49,13 @@
       {% else %}
         {{ content }}
       {% endif %}
-    </div>
+    </main>
 
     <!-- Footer -->
     {% include footer.liquid %}
 
     <!-- JavaScripts -->
-    {% include scripts.liquid %}
+    {% unless portfolio_index %}{% include scripts.liquid %}{% endunless %}
+    {% include site_search.liquid %}
   </body>
 </html>

@@ -1,30 +1,14 @@
-{% capture footer_contents %}
-  &copy; Copyright {{ site.time | date: '%Y' }}
-  {{ site.first_name }}
-  {{ site.middle_name }}
-  {{ site.last_name }}. {{ site.footer_text }}
-  {% if site.impressum_path %}
-    <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
-  {% endif %}
-  {% if site.last_updated %}
-    Last updated: {{ 'now' | date: '%B %d, %Y' }}.
-  {% endif %}
-{% endcapture %}
-
-{% if site.footer_fixed %}
-  <footer class="fixed-bottom" role="contentinfo">
-    <div class="container mt-0">
-      {{ footer_contents }}
-    </div>
-  </footer>
-{% else %}
-  <footer class="sticky-bottom mt-5" role="contentinfo">
-    {% if site.newsletter.enabled %}
-      {% include newsletter.liquid %}
-    {% endif %}
-
-    <div class="container">
-      {{ footer_contents }}
-    </div>
-  </footer>
-{% endif %}
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <p>&copy; {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.last_name }}</p>
+    <nav aria-label="Footer navigation">
+      <a href="{{ '/news/' | relative_url }}">News</a>
+      <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
+      <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}/">LinkedIn</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      {% if site.enable_darkmode %}
+        <button id="light-toggle" type="button" title="Cycle between system, light, and dark themes"><span class="theme-symbol" aria-hidden="true"></span>Theme</button>
+      {% endif %}
+    </nav>
+  </div>
+</footer>

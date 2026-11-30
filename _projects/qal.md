@@ -3,6 +3,10 @@ layout: page
 title: QAL
 description: A quality-aware loss that separates coverage and precision for point-cloud reconstruction.
 img: assets/img/project_previews/qal.gif
+cover: assets/img/portfolio/qal.webp
+cover_alt: Three chair point clouds comparing Chamfer distance, QAL and ground truth.
+card_topic: 3D reconstruction
+card_summary: Recovering thin and missing structures when learning to complete a 3D point cloud.
 image_alt: Animated comparison of chair point-cloud completions using Chamfer Distance and QAL against ground truth
 importance: 4
 category: research
@@ -14,7 +18,7 @@ contribution: Designed the loss to decouple recall and precision and recover und
 tags: [3D vision, Point-cloud learning, Robot manipulation]
 github: 
 website: https://droneslab.github.io/qal/
-related_publications: true
+related_publications: false
 ---
 
 <div class="row">
@@ -45,5 +49,6 @@ QAL thus offers a principled, interpretable, and practical objective for robust 
 
 ### Links
 
-- **Project Website:** [https://droneslab.github.io/qal/](https://droneslab.github.io/qal/)
-- **Paper:** Available on arXiv
+- [QAL project website](https://droneslab.github.io/qal/)
+- [WACV paper](https://doi.org/10.1109/WACV61042.2026.00769)
+- [Open-access preprint](https://arxiv.org/abs/2511.17824)

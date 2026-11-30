@@ -1,36 +1,22 @@
-<div class="col mb-4">
-    <article class="card project-card h-100 hoverable">
-      {% if project.img %}
-        <a class="project-card-media" href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}" {% if project.redirect contains '://' %}target="_blank" rel="noopener"{% endif %}>
-          <img src="{{ project.img | relative_url }}" alt="{{ project.image_alt | default: project.title }}" class="card-img-top" loading="lazy">
-        </a>
-      {% else %}
-        <a class="project-card-media project-card-media--type" href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}" {% if project.redirect contains '://' %}target="_blank" rel="noopener"{% endif %} aria-label="Open {{ project.title }}">
-          <span>{{ project.short | default: project.title }}</span>
-        </a>
-      {% endif %}
-      <div class="card-body">
-        <p class="project-meta">{{ project.year }}{% if project.venue %} · {{ project.venue }}{% endif %}</p>
-        <h2 class="card-title"><a href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}" {% if project.redirect contains '://' %}target="_blank" rel="noopener"{% endif %}>{{ project.title }}</a></h2>
-        <p class="card-text">{{ project.description }}</p>
-        {% if project.highlight %}<p class="project-highlight">{{ project.highlight }}</p>{% endif %}
-        {% if project.contribution %}<p class="project-contribution"><strong>My contribution:</strong> {{ project.contribution }}</p>{% endif %}
-        {% if project.tags %}<p class="project-tags">{{ project.tags | join: " · " }}</p>{% endif %}
-        <div class="row ml-1 mr-1 p-0">
-          {% if project.github %}
-            <div class="github-icon">
-              <div class="icon" data-toggle="tooltip" title="Code Repository">
-                <a href="{{ project.github }}"><i class="fa-brands fa-github gh-icon"></i></a>
-              </div>
-              {% if project.github_stars %}
-                <span class="stars" data-toggle="tooltip" title="GitHub Stars">
-                  <i class="fa-solid fa-star"></i>
-                  <span id="{{ project.github_stars }}-stars"></span>
-                </span>
-              {% endif %}
-            </div>
-          {% endif %}
-        </div>
-      </div>
-    </article>
-</div>
+{% assign project_url = project.redirect | default: project.url %}
+{% unless project_url contains '://' %}{% assign project_url = project_url | relative_url %}{% endunless %}
+{% assign image = project.cover | default: project.img %}
+<article class="work-entry{% if image %} has-image{% endif %}">
+  {% if image %}
+    <img class="work-image" src="{{ image | relative_url }}" alt="{{ project.cover_alt | default: project.image_alt | default: project.title | escape }}" width="160" height="106" loading="lazy" decoding="async">
+  {% endif %}
+  <div class="work-entry-body">
+    <p class="work-meta">{{ project.year }}{% if project.venue %}<span class="work-divider" aria-hidden="true">/</span>{{ project.venue }}{% endif %}</p>
+    <h3><a href="{{ project_url }}">{{ project.title | escape }}</a></h3>
+    <p class="work-description">{{ project.description | escape }}</p>
+    {% if project.highlight or project.contribution or project.tags %}
+      <details class="work-details">
+        <summary>Project details</summary>
+        {% if project.highlight %}<p>{{ project.highlight }}</p>{% endif %}
+        {% if project.contribution %}<p><strong>My contribution</strong> {{ project.contribution }}</p>{% endif %}
+        {% if project.tags %}<p class="work-topics">{{ project.tags | join: ' · ' }}</p>{% endif %}
+        {% if project.github and project.github != project_url %}<p><a href="{{ project.github }}">Code on GitHub</a></p>{% endif %}
+      </details>
+    {% endif %}
+  </div>
+</article>

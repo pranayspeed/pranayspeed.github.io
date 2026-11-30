@@ -1,17 +1,7 @@
-let searchTheme = determineComputedTheme();
 const ninjaKeys = document.querySelector("ninja-keys");
+ninjaKeys.classList.toggle("dark", document.documentElement.dataset.theme === "dark");
 
-if (searchTheme === "dark") {
-  ninjaKeys.classList.add("dark");
-} else {
-  ninjaKeys.classList.remove("dark");
-}
-
-const openSearchModal = () => {
-  // collapse navbarNav if expanded on mobile
-  const $navbarNav = $("#navbarNav");
-  if ($navbarNav.hasClass("show")) {
-    $navbarNav.collapse("hide");
-  }
+document.getElementById("search-toggle").addEventListener("click", async () => {
+  await customElements.whenDefined("ninja-keys");
   ninjaKeys.open();
-};
+});

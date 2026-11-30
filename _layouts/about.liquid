@@ -1,83 +1,51 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
+<section class="intro shell" aria-labelledby="intro-heading">
+  <div class="intro-copy">
+    <p class="field-label"><span aria-hidden="true"></span>Field robotics &amp; 3D perception</p>
+    <h1 id="intro-heading">Robots beyond<br><em>the road.</em></h1>
+    <p class="intro-text">I’m Pranay Meshram, a PhD candidate at the University at Buffalo. I study how robots read terrain and find their way across it.</p>
+    <div class="intro-links">
+      <a class="action-link" href="#research">Explore my research</a>
+      <a class="line-link" href="mailto:{{ site.data.socials.email }}">Email me</a>
+    </div>
+  </div>
+  <figure class="field-image">
+    <img src="{{ '/assets/img/portfolio/jackal-field.webp' | relative_url }}" width="1280" height="624" fetchpriority="high" alt="A yellow Clearpath Jackal crosses a grassy hillside on the University at Buffalo campus.">
+    <figcaption><span class="caption-mark" aria-hidden="true"></span>Clearpath Jackal on a HOPHY field trial <span class="field-location">Buffalo, NY</span></figcaption>
+  </figure>
+</section>
 
-  <article>
-    {% if page.profile %}
-      <div class="profile profile-headshot float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image_alt
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
-
-    <div class="clearfix">{{ content }}</div>
-
-    <section class="featured-work-section" aria-labelledby="featured-work-heading">
-      <div class="section-heading-row">
+<section class="research-band" aria-labelledby="research">
+  <div class="shell">
+    <div class="home-section-head">
+      <h2 id="research">Selected research</h2>
+      <a class="line-link" href="{{ '/projects/' | relative_url }}">All projects</a>
+    </div>
+    {% include featured_work.liquid %}
+    {% assign current_work = site.projects | where: 'slug', 'language-conditioned-planning' | first %}
+    {% if current_work %}
+      <div class="current-study">
+        <span class="study-label">In progress</span>
         <div>
-          <p class="eyebrow">SELECTED WORK</p>
-          <h2 id="featured-work-heading">From terrain maps to field robots</h2>
+          <h3><a href="{{ current_work.url | relative_url }}">How mission preferences shape an off-road route</a></h3>
+          <p>I’m testing how mission preferences change the routes that wheeled and legged robots take in simulation.</p>
         </div>
-        <a class="section-link" href="{{ '/projects/' | relative_url }}">View the full portfolio</a>
-      </div>
-      {% include featured_work.liquid %}
-    </section>
-
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
       </div>
     {% endif %}
+  </div>
+</section>
 
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% include newsletter.liquid center=true %}
-    {% endif %}
-  </article>
-</div>
+<section class="bio-section shell" aria-labelledby="about">
+  <div class="bio-photo"><img src="{{ '/assets/img/portfolio/pranay.webp' | relative_url }}" width="615" height="720" loading="lazy" alt="Pranay Meshram"></div>
+  <div class="bio-copy">
+    <h2 id="about">About me</h2>
+    {{ content }}
+    <p class="bio-availability">I’m looking for a full-time Research Scientist role starting <strong>Summer 2027</strong>.</p>
+    <div class="bio-links">
+      <a class="line-link" href="mailto:{{ site.data.socials.email }}">Get in touch</a>
+      <a class="line-link" href="{{ site.data.socials.cv_pdf | relative_url }}">View my résumé</a>
+    </div>
+  </div>
+</section>

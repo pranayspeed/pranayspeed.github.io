@@ -3,6 +3,10 @@ layout: page
 title: HOPHY
 description: Hierarchical off-road planning with reusable hypergraph abstractions for fast, localized replanning.
 img: assets/img/project_previews/hophy.gif
+cover: assets/img/portfolio/hophy.webp
+cover_alt: Terrain map overlaid with hierarchical planning nodes and a route.
+card_topic: Off-road navigation
+card_summary: Reusing a terrain map to find a new route when the way ahead is blocked.
 image_alt: Animation of HOPHY replanning an off-road route after a blockage
 importance: 2
 category: research
