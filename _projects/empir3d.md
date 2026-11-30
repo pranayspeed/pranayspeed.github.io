@@ -1,9 +1,10 @@
 ---
 layout: page
+publication_key: turkar2026empir3d
 title: Empir3D
 description: Multi-dimensional point-cloud assessment across resolution, accuracy, coverage, and artifacts.
 img: assets/img/project_previews/empir3d_project.png
-image_alt: Empir3D point-cloud quality evaluation framework
+image_alt: Four color-coded point clouds with enlarged views of their reconstructions below.
 importance: 5
 category: research
 year: 2026

@@ -1,59 +1,18 @@
-{% assign has_animation = false %}
-{% capture research_cards %}
-  {% for slug in page.selected_projects %}
-    {% assign project = site.projects | where: 'slug', slug | first %}
-    {% assign image_type = project.img | split: '.' | last | downcase %}
-    <article class="research-card">
-      <a class="research-card-link" href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}">
-        {% if project.cover or project.img %}
-          <div class="research-image">
-            {% if image_type == 'gif' and project.cover %}
-              {% assign has_animation = true %}
-              <picture class="research-animation">
-                <source media="(prefers-reduced-motion: no-preference)" srcset="{{ project.img | relative_url }}" data-alt="{{ project.image_alt | escape }}">
-                <img src="{{ project.cover | relative_url }}" width="1000" height="562" alt="{{ project.cover_alt | escape }}" data-still-alt="{{ project.cover_alt | escape }}" loading="lazy">
-              </picture>
-            {% else %}
-              <img src="{{ project.cover | default: project.img | relative_url }}" width="1000" height="562" alt="{{ project.cover_alt | default: project.image_alt | escape }}" loading="lazy">
-            {% endif %}
-          </div>
-        {% endif %}
-        <p class="research-meta">{{ project.card_topic }}</p>
-        <h3>{{ project.title }}</h3>
-        <p class="research-summary">{{ project.card_summary }}</p>
-      </a>
-    </article>
-  {% endfor %}
-{% endcapture %}
 <div class="research-previews">
-  {% if has_animation %}
-    <button type="button" class="research-motion" hidden>Pause animations</button>
-  {% endif %}
-  <div class="research-grid">{{ research_cards }}</div>
+  {% include preview_controls.liquid %}
+  <div class="research-grid">
+    {% for slug in page.selected_projects %}
+      {% assign project = site.projects | where: 'slug', slug | first %}
+      <article class="research-card">
+        <a class="research-card-link" href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}">
+          {% if project.cover or project.img %}
+            <div class="research-image">{% include research_preview.liquid project=project fallback_alt=project.title %}</div>
+          {% endif %}
+          <p class="research-meta">{{ project.card_topic }}</p>
+          <h3>{{ project.title }}</h3>
+          <p class="research-summary">{{ project.card_summary }}</p>
+        </a>
+      </article>
+    {% endfor %}
+  </div>
 </div>
-{% if has_animation %}
-  <script>
-    (() => {
-      const previews = document.currentScript.previousElementSibling;
-      const control = previews.querySelector('.research-motion');
-      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      let playing;
-
-      function setPlaying(enabled) {
-        playing = enabled;
-        for (const picture of previews.querySelectorAll('.research-animation')) {
-          const source = picture.querySelector('source');
-          const image = picture.querySelector('img');
-          source.media = playing ? 'all' : 'not all';
-          image.alt = playing ? source.dataset.alt : image.dataset.stillAlt;
-        }
-        control.textContent = playing ? 'Pause animations' : 'Play animations';
-      }
-
-      setPlaying(!motion.matches);
-      control.hidden = false;
-      control.addEventListener('click', () => setPlaying(!playing));
-      motion.addEventListener('change', () => setPlaying(!motion.matches));
-    })();
-  </script>
-{% endif %}

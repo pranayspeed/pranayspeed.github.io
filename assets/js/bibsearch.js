@@ -32,6 +32,7 @@
       group.heading.hidden = matches === 0;
       total += matches;
     }
+    list.dispatchEvent(new Event("publications-filtered", { bubbles: true }));
     status.textContent = words.length ? (total ? total + (total === 1 ? " paper" : " papers") : "No papers match your search.") : "";
   }
 

@@ -1,5 +1,6 @@
 ---
 layout: page
+publication_key: meshram2026clear
 title: CLEAR
 description: A semantic-geometric terrain abstraction for reliable planning across large, unstructured environments.
 img: assets/img/project_previews/clear.gif

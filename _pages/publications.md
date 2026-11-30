@@ -7,8 +7,11 @@ nav: true
 nav_order: 2
 ---
 
-<div class="publication-index">
-  {% include bib_search.liquid %}
+<div class="publication-index research-previews">
+  <div class="paper-tools">
+    {% include bib_search.liquid %}
+    {% include preview_controls.liquid %}
+  </div>
   <div id="paper-list" class="paper-list">
     {% bibliography %}
   </div>

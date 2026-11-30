@@ -1,5 +1,6 @@
 ---
 layout: page
+publication_key: meshram2026qal
 title: QAL
 description: A quality-aware loss that separates coverage and precision for point-cloud reconstruction.
 img: assets/img/project_previews/qal.gif

@@ -1,0 +1,14 @@
+{%- assign project_image = include.project.img -%}
+{%- assign poster = include.project.cover | default: include.fallback_image -%}
+{%- assign image_type = project_image | split: '.' | last | downcase -%}
+{%- if image_type == 'gif' and poster -%}
+  <picture class="research-animation">
+    <source media="(prefers-reduced-motion: no-preference)" srcset="{{ project_image | relative_url }}" data-alt="{{ include.project.image_alt | default: include.fallback_alt | escape }}">
+    <img src="{{ poster | relative_url }}" width="1000" height="562" alt="{{ include.project.cover_alt | default: include.fallback_alt | escape }}" loading="lazy">
+  </picture>
+{%- else -%}
+  {%- assign still = include.project.cover | default: project_image | default: include.fallback_image -%}
+  {%- if still -%}
+    <img src="{{ still | relative_url }}" width="1000" height="562" alt="{{ include.project.cover_alt | default: include.project.image_alt | default: include.fallback_alt | escape }}" loading="lazy">
+  {%- endif -%}
+{%- endif -%}

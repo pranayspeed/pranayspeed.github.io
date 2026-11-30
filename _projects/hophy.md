@@ -1,5 +1,6 @@
 ---
 layout: page
+publication_key: meshram2026hophy
 title: HOPHY
 description: Hierarchical off-road planning with reusable hypergraph abstractions for fast, localized replanning.
 img: assets/img/project_previews/hophy.gif
