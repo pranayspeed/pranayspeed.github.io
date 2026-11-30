@@ -15,7 +15,7 @@ footer_text: >
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 keywords: field robotics, off-road navigation, language-conditioned planning, terrain abstraction, computer vision, visual SLAM, 3D reconstruction # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: terrain-mark.svg # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
+icon: initial-p.svg
 
 url: https://pranayspeed.github.io # the base hostname & protocol for your site
 baseurl: "" # the subpath of your site, e.g. /blog/. Leave blank for root

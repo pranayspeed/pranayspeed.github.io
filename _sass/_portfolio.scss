@@ -83,10 +83,15 @@ body.portfolio-site {
 
 .site-header { border-bottom: 1px solid var(--rule); }
 .masthead { display: flex; align-items: center; min-height: 4.75rem; gap: 1.4rem; }
-.site-identity { display: inline-flex; gap: 0.65rem; align-items: center; color: var(--ink); }
+.site-identity {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--ink);
+  font: 400 1.67rem/1 var(--serif);
+  letter-spacing: -0.025em;
+}
 .site-identity:hover { text-decoration: none; }
-.site-identity span { font: 400 1.67rem/1 var(--serif); letter-spacing: -0.025em; }
-.site-identity img { display: block; }
 .site-nav { margin-left: auto; display: flex; align-items: center; gap: clamp(1.25rem, 2.5vw, 2.25rem); }
 .site-nav a, .site-footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .site-nav a {
@@ -230,7 +235,18 @@ a.research-card-link { display: block; color: var(--ink); text-decoration: none;
 .bio-photo img { width: 100%; height: auto; display: block; border-radius: 3px; }
 .bio-copy { max-width: 62ch; }
 .bio-copy h2 { margin-bottom: 1.1rem; }
-.bio-copy p { color: var(--muted); margin: 0 0 0.85rem; font-size: 1.055rem; }
+.bio-prose p {
+  max-width: 61ch;
+  margin: 0 0 1.05em;
+  color: var(--ink);
+  font-size: clamp(1.13rem, 1.36vw, 1.24rem);
+  line-height: 1.65;
+}
+.bio-prose > p:first-child {
+  font-size: clamp(1.28rem, 1.72vw, 1.5rem);
+  line-height: 1.5;
+}
+.bio-prose strong { font-weight: 600; }
 .bio-copy p a, .inside-page article p a, .inside-page .news a { text-decoration: underline; text-underline-offset: 0.18em; }
 .bio-copy .bio-availability { padding-top: 0.95rem; margin-top: 1.2rem; border-top: 1px solid var(--rule); color: var(--ink); }
 .bio-links { margin-top: 1.05rem; }
@@ -269,8 +285,7 @@ a.research-card-link { display: block; color: var(--ink); text-decoration: none;
 @media (max-width: 680px) {
   .shell { width: calc(100% - 2.5rem); }
   .masthead { flex-wrap: wrap; gap: 0; min-height: 0; padding-top: 0.45rem; }
-  .site-identity img { width: 31px; height: 31px; }
-  .site-identity span { font-size: 1.5rem; }
+  .site-identity { font-size: 1.5rem; }
   .search-control { margin-left: auto; }
   .search-control::before { content: none; }
   .site-nav { order: 1; width: 100%; justify-content: space-between; gap: 0.6rem; margin: 0; }

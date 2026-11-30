@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    text { fill: #222b24; }
+    @media (prefers-color-scheme: dark) { text { fill: #f9f8f2; } }
+  </style>
+  <text x="16" y="27" text-anchor="middle" font-family="Georgia, serif" font-size="34">P</text>
+</svg>
