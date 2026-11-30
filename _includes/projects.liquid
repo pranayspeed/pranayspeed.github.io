@@ -12,7 +12,7 @@
     {% if project.highlight or project.contribution or project.tags %}
       <details class="work-details">
         <summary>Project details</summary>
-        {% if project.highlight %}<p>{{ project.highlight }}</p>{% endif %}
+        {% if project.highlight %}<p>{{ project.highlight }}{% if project.benchmark_url %} <a href="{{ project.benchmark_url }}">Benchmark results</a>{% endif %}</p>{% endif %}
         {% if project.contribution %}<p><strong>My contribution</strong> {{ project.contribution }}</p>{% endif %}
         {% if project.tags %}<p class="work-topics">{{ project.tags | join: ' · ' }}</p>{% endif %}
         {% if project.github and project.github != project_url %}<p><a href="{{ project.github }}">Code on GitHub</a></p>{% endif %}
